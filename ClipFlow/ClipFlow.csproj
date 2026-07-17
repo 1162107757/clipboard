@@ -1,0 +1,18 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net8.0-windows</TargetFramework>
+    <UseWPF>true</UseWPF>
+    <UseWindowsForms>true</UseWindowsForms>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <Version>0.2.2</Version>
+    <AssemblyName>ClipFlow</AssemblyName>
+    <Product>ClipFlow</Product>
+    <Authors>hejie</Authors>
+    <Description>本地优先的 Windows 智能剪贴板工具</Description>
+    <Company>hejie</Company>
+  </PropertyGroup>
+
+</Project>
