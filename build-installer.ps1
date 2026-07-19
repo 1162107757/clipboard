@@ -1,5 +1,5 @@
 param(
-    [string]$Version = "0.2.2"
+    [string]$Version = "0.2.3"
 )
 
 $ErrorActionPreference = "Stop"
@@ -14,7 +14,7 @@ $innoCandidates = @(
 $innoCompiler = $innoCandidates | Where-Object { Test-Path $_ } | Select-Object -First 1
 
 if (-not $innoCompiler) {
-    throw "找不到 Inno Setup 编译器。"
+    throw "Inno Setup compiler was not found."
 }
 
 $env:DOTNET_CLI_HOME = Join-Path $root ".dotnet-home"
@@ -36,12 +36,12 @@ dotnet publish (Join-Path $root "ClipFlow\ClipFlow.csproj") `
     -p:DebugSymbols=false
 
 if ($LASTEXITCODE -ne 0) {
-    throw "ClipFlow 发布失败，退出码：$LASTEXITCODE"
+    throw "ClipFlow publish failed with exit code $LASTEXITCODE."
 }
 
 & $innoCompiler "/DMyAppVersion=$Version" $installerScript
 if ($LASTEXITCODE -ne 0) {
-    throw "安装包生成失败，退出码：$LASTEXITCODE"
+    throw "Installer build failed with exit code $LASTEXITCODE."
 }
 
-Write-Output "安装包已生成：$(Join-Path $root "artifacts\installer\ClipFlow-Setup-$Version-win-x64.exe")"
+Write-Output "Installer created: $(Join-Path $root "artifacts\installer\ClipFlow-Setup-$Version-win-x64.exe")"

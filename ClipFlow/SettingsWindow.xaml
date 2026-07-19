@@ -100,7 +100,7 @@
                     <TextBlock FontFamily="Consolas" FontSize="9"
                                Foreground="{StaticResource SecondaryText}"
                                VerticalAlignment="Center">
-                        <Run Text="CLIPFLOW  /  0.2.2  /  BY  " />
+                        <Run Text="CLIPFLOW  /  0.2.3  /  BY  " />
                         <Hyperlink NavigateUri="https://github.com/1162107757"
                                    RequestNavigate="AuthorLink_RequestNavigate"
                                    Foreground="{StaticResource AccentBrush}"

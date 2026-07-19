@@ -4,7 +4,7 @@
 
 ![Platform](https://img.shields.io/badge/platform-Windows%2010%20%7C%2011-0078D4)
 ![.NET](https://img.shields.io/badge/.NET-8.0-512BD4)
-![Version](https://img.shields.io/badge/version-0.2.2-7C5CFC)
+![Version](https://img.shields.io/badge/version-0.2.3-7C5CFC)
 
 ClipFlow 会在本地保存复制过的文本，让你可以随时搜索、收藏、再次复制或直接粘贴。它常驻系统托盘，默认使用 `Alt + V` 呼出，也可以在设置中更换快捷键。
 
