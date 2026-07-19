@@ -3,13 +3,19 @@
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              ShutdownMode="OnExplicitShutdown">
     <Application.Resources>
-        <SolidColorBrush x:Key="WindowBackground" Color="#111318" />
-        <SolidColorBrush x:Key="PanelBackground" Color="#191C23" />
-        <SolidColorBrush x:Key="HoverBackground" Color="#242833" />
-        <SolidColorBrush x:Key="AccentBrush" Color="#7C5CFC" />
-        <SolidColorBrush x:Key="PrimaryText" Color="#F2F3F5" />
-        <SolidColorBrush x:Key="SecondaryText" Color="#9EA4B3" />
-        <SolidColorBrush x:Key="BorderBrush" Color="#303542" />
+        <!-- ClipFlow: a quiet clipboard workbench, not another generic dark dashboard. -->
+        <SolidColorBrush x:Key="InkBrush" Color="#0B1220" />
+        <SolidColorBrush x:Key="InkRaisedBrush" Color="#151E30" />
+        <SolidColorBrush x:Key="WindowBackground" Color="#F7F9FC" />
+        <SolidColorBrush x:Key="PanelBackground" Color="#FFFFFF" />
+        <SolidColorBrush x:Key="HoverBackground" Color="#EDF1FF" />
+        <SolidColorBrush x:Key="AccentBrush" Color="#5B6CFF" />
+        <SolidColorBrush x:Key="AccentSoftBrush" Color="#E7EAFF" />
+        <SolidColorBrush x:Key="MintBrush" Color="#63D8B2" />
+        <SolidColorBrush x:Key="PrimaryText" Color="#172033" />
+        <SolidColorBrush x:Key="SecondaryText" Color="#697386" />
+        <SolidColorBrush x:Key="BorderBrush" Color="#DDE3EC" />
+        <SolidColorBrush x:Key="DangerBrush" Color="#D84F68" />
 
         <Style TargetType="TextBlock">
             <Setter Property="Foreground" Value="{StaticResource PrimaryText}" />
@@ -20,20 +26,35 @@
             <Setter Property="Foreground" Value="{StaticResource PrimaryText}" />
             <Setter Property="Background" Value="Transparent" />
             <Setter Property="BorderThickness" Value="0" />
-            <Setter Property="Padding" Value="8,5" />
+            <Setter Property="Padding" Value="10,7" />
             <Setter Property="Cursor" Value="Hand" />
+            <Setter Property="FocusVisualStyle" Value="{x:Null}" />
             <Setter Property="Template">
                 <Setter.Value>
                     <ControlTemplate TargetType="Button">
                         <Border x:Name="ButtonBorder"
                                 Background="{TemplateBinding Background}"
-                                CornerRadius="6"
+                                BorderBrush="{TemplateBinding BorderBrush}"
+                                BorderThickness="{TemplateBinding BorderThickness}"
+                                CornerRadius="8"
                                 Padding="{TemplateBinding Padding}">
-                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center" />
+                            <ContentPresenter HorizontalAlignment="Center"
+                                              VerticalAlignment="Center"
+                                              RecognizesAccessKey="True" />
                         </Border>
                         <ControlTemplate.Triggers>
                             <Trigger Property="IsMouseOver" Value="True">
                                 <Setter TargetName="ButtonBorder" Property="Background" Value="{StaticResource HoverBackground}" />
+                            </Trigger>
+                            <Trigger Property="IsPressed" Value="True">
+                                <Setter TargetName="ButtonBorder" Property="Opacity" Value="0.72" />
+                            </Trigger>
+                            <Trigger Property="IsKeyboardFocused" Value="True">
+                                <Setter TargetName="ButtonBorder" Property="BorderBrush" Value="{StaticResource AccentBrush}" />
+                                <Setter TargetName="ButtonBorder" Property="BorderThickness" Value="1" />
+                            </Trigger>
+                            <Trigger Property="IsEnabled" Value="False">
+                                <Setter TargetName="ButtonBorder" Property="Opacity" Value="0.45" />
                             </Trigger>
                         </ControlTemplate.Triggers>
                     </ControlTemplate>
